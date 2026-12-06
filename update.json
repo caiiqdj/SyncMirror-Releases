@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "versao": "10.1.31",
-  "novidades": "Melhorias no atualizador e correções na compilação manual.",
-  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.31/Instalar_SyncMirror_v10.1.31.exe",
-  "sha256": "3829e9f6101054cd5fbe44dee8bdcde9891723876f3ee4cbf55be830bd4ed0bf",
-  "size": 239693627,
-  "issued_at": 1791497915,
-  "expires_at": 1799273915,
+  "versao": "10.1.33",
+  "novidades": "Barra lateral maior e mais legível, com textos, ícones e botões ampliados. Informações da conta e da assinatura mais visíveis. Rodapé simplificado, exibindo somente a versão no final da barra lateral.",
+  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.33/Instalar_SyncMirror_v10.1.33.exe",
+  "sha256": "1f16af70c085719167b64f4391387c35f655b7cb66ca8902a804d8f6b5866330",
+  "size": 238431866,
+  "issued_at": 1796573189,
+  "expires_at": 1804349189,
   "key_id": "bb5ddced9d442bd6c528a1cc8362cd9e99ab3e1df94fd74f1bb14195dfcf3e0f",
-  "signature": "r4rG2xGVfOuwjK+iBdIZeysXZnge1RSTXEOzm6tPAndLTnknd+bqW+SPmLepkpGwgmLinsSc9MLVPUFnUnUXCw=="
+  "signature": "RPDd33lj7steYQgcH6057wAW3uE8LriwDmlQqk0T/5yFQFPO+bfIqUbzbMXbF7/wX3EEmGyE+yqUCz6O2SuvDw=="
 }
