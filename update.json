@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "versao": "10.1.33",
-  "novidades": "Barra lateral maior e mais legível, com textos, ícones e botões ampliados. Informações da conta e da assinatura mais visíveis. Rodapé simplificado, exibindo somente a versão no final da barra lateral.",
-  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.33/Instalar_SyncMirror_v10.1.33.exe",
-  "sha256": "1f16af70c085719167b64f4391387c35f655b7cb66ca8902a804d8f6b5866330",
-  "size": 238431866,
-  "issued_at": 1796573189,
-  "expires_at": 1804349189,
+  "versao": "10.1.42",
+  "novidades": "Novo visual em grafite e roxo para a janela e as telas do SyncMirror. No Estúdio, a prévia destaca a área central que entra na gravação ao selecionar o formato.\nBotão Wi-Fi e avisos de conexão alinhados à paleta grafite e roxa, com ajustes de cor no login, no suporte e no atualizador.\nArraste a barra do SyncMirror até o topo do monitor e solte para maximizar a janela no Windows.\nCorreção da faixa preta acima da barra de título personalizada no Windows.\nOpção de mostrar ou ocultar cada senha na tela de alteração da conta.\nConta e assinatura em um rodapé compacto. Clique no perfil para ver o e-mail, alterar a senha da conta Nexo Apps ou sair. O Estúdio destaca o nome do celular e indica a conexão USB ou Wi-Fi.",
+  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.42/Instalar_SyncMirror_v10.1.42.exe",
+  "sha256": "195c6ea0708514097bcea7c8d5cc5eb69d82b620cef87df90d903f1617043ff7",
+  "size": 238460223,
+  "issued_at": 1797059136,
+  "expires_at": 1804835136,
   "key_id": "bb5ddced9d442bd6c528a1cc8362cd9e99ab3e1df94fd74f1bb14195dfcf3e0f",
-  "signature": "RPDd33lj7steYQgcH6057wAW3uE8LriwDmlQqk0T/5yFQFPO+bfIqUbzbMXbF7/wX3EEmGyE+yqUCz6O2SuvDw=="
+  "signature": "Ww68FYySeXqk+eY0FWWzurkogysldqz1ZL9okbmBYuuUCaDuoVpgw5X8mRDFWV+60WT7MgPHmDh994LGFDuOAg=="
 }
