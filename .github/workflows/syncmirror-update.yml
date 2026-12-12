@@ -1,0 +1,130 @@
+name: Atualizar manifesto do SyncMirror
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: [.github/workflows/syncmirror-update.yml]
+permissions: {}
+jobs:
+  validar:
+    if: github.repository == 'caiiqdj/SyncMirror-Releases' && (github.event_name == 'push' || !github.event.release.prerelease)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      manifesto: ${{ steps.verify.outputs.manifesto }}
+      sha_atual: ${{ steps.verify.outputs.sha_atual }}
+      versao: ${{ steps.verify.outputs.versao }}
+    steps:
+      - name: Validar assinatura e instalador
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, re, subprocess, tempfile, time
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          repo = 'caiiqdj/SyncMirror-Releases'
+          prefix = f'https://github.com/{repo}/releases/download'
+          key = base64.b64decode('1/VO1rU6ZcIq5ugF7YpjZq6J/WFwLYdCA4EYD4xOa7U=')
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/{path}']))
+
+          def version_tuple(value):
+              require(isinstance(value, str) and re.fullmatch(r'[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}', value), 'Versão inválida.')
+              return tuple(map(int, value.split('.')))
+
+          def unique_fields(pairs):
+              data = dict(pairs)
+              require(len(data) == len(pairs), 'Campo repetido no manifesto.')
+              return data
+
+          channel = api('contents/update.json?ref=main')
+          current = base64.b64decode(channel['content'])
+          current_version = json.loads(current)['versao']
+          version_tuple(current_version)
+          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes())
+          test = os.environ['GITHUB_EVENT_NAME'] == 'push'
+          tag = 'v' + current_version if test else event['release']['tag_name']
+          require(re.fullmatch(r'v[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}', tag), 'Tag inválida.')
+          release = api(f'releases/tags/{tag}')
+          require(release['tag_name'] == tag and not release['draft'] and not release['prerelease'], 'A release precisa ser estável e publicada.')
+          if test:
+              raw = current
+          else:
+              require(release['id'] == event['release']['id'], 'Identificador da release mudou.')
+              url = f'{prefix}/{tag}/update.json'
+              require(any(asset['name'] == 'update.json' and asset['state'] == 'uploaded'
+                          and asset['browser_download_url'] == url for asset in release['assets']), 'Anexe update.json na release.')
+              with urlopen(url, timeout=30) as response:
+                  raw = response.read(32769)
+
+          require(len(raw) <= 32768, 'Manifesto grande demais.')
+          manifest = json.loads(raw, object_pairs_hook=unique_fields)
+          require(isinstance(manifest, dict) and set(manifest) == {
+              'schema', 'versao', 'novidades', 'url_download', 'sha256', 'size', 'issued_at', 'expires_at', 'key_id', 'signature'
+          } and type(manifest['schema']) is int and manifest['schema'] == 1, 'Manifesto inválido.')
+          version = manifest['versao']
+          version_tuple(version)
+          name = f'Instalar_SyncMirror_v{version}.exe'
+          installer_url = f'{prefix}/{tag}/{name}'
+          require(tag == f'v{version}' and manifest['url_download'] == installer_url, 'Tag e URL diferentes do manifesto.')
+          now = time.time()
+          require(isinstance(manifest['novidades'], str) and len(manifest['novidades']) <= 12000
+                  and type(manifest['size']) is int and 1024 <= manifest['size'] <= 1024**3
+                  and isinstance(manifest['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', manifest['sha256'])
+                  and type(manifest['issued_at']) is int and type(manifest['expires_at']) is int
+                  and 0 < manifest['expires_at'] - manifest['issued_at'] <= 366 * 86400
+                  and manifest['issued_at'] <= now + 600 and now < manifest['expires_at']
+                  and hashlib.sha256(key).hexdigest() == manifest['key_id'], 'Campos, validade ou chave inválidos.')
+          signature = base64.b64decode(manifest.pop('signature'), validate=True)
+          require(len(signature) == 64, 'Assinatura inválida.')
+          payload = b'SyncMirror signed update v1\x00' + json.dumps(
+              manifest, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False
+          ).encode()
+          with tempfile.TemporaryDirectory() as temp:
+              files = Path(temp)
+              (files/'key').write_bytes(bytes.fromhex('302a300506032b6570032100') + key)
+              (files/'payload').write_bytes(payload)
+              (files/'signature').write_bytes(signature)
+              result = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-keyform', 'DER', '-inkey', str(files/'key'),
+                                       '-rawin', '-in', str(files/'payload'), '-sigfile', str(files/'signature')], capture_output=True)
+              require(result.returncode == 0, 'Assinatura do manifesto inválida.')
+          assets = [asset for asset in release['assets'] if asset['name'] == name]
+          require(len(assets) == 1 and assets[0]['state'] == 'uploaded' and assets[0]['browser_download_url'] == installer_url
+                  and assets[0]['size'] == manifest['size'] and assets[0].get('digest') == 'sha256:' + manifest['sha256'],
+                  'O SHA-256 ou o tamanho do instalador difere do manifesto.')
+          print(f'{tag}: assinatura, SHA-256 e tamanho conferidos.')
+          if not test and raw != current:
+              require(version_tuple(version) > version_tuple(current_version), 'A versão precisa ser mais recente que a da main.')
+              with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+                  output.write(f'manifesto={base64.b64encode(raw).decode()}\nsha_atual={channel["sha"]}\nversao={version}\n')
+          PY
+  publicar:
+    needs: validar
+    if: github.event_name == 'release' && needs.validar.outputs.manifesto != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Atualizar update.json na main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANIFEST: ${{ needs.validar.outputs.manifesto }}
+          CURRENT_SHA: ${{ needs.validar.outputs.sha_atual }}
+          VERSION: ${{ needs.validar.outputs.versao }}
+        run: |
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/update.json" \
+            --raw-field branch=main --raw-field "sha=$CURRENT_SHA" \
+            --raw-field "message=Atualiza SyncMirror para v$VERSION" \
+            --raw-field "content=$MANIFEST" --jq .commit.sha
