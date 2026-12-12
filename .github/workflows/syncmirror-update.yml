@@ -2,13 +2,19 @@ name: Atualizar manifesto do SyncMirror
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag da release publicada (ex. v10.1.42)
+        required: true
+        type: string
   push:
     branches: [main]
     paths: [.github/workflows/syncmirror-update.yml]
 permissions: {}
 jobs:
   validar:
-    if: github.repository == 'caiiqdj/SyncMirror-Releases' && (github.event_name == 'push' || !github.event.release.prerelease)
+    if: github.repository == 'caiiqdj/SyncMirror-Releases' && (github.event_name != 'release' || !github.event.release.prerelease)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -53,15 +59,22 @@ jobs:
           current_version = json.loads(current)['versao']
           version_tuple(current_version)
           event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes())
-          test = os.environ['GITHUB_EVENT_NAME'] == 'push'
-          tag = 'v' + current_version if test else event['release']['tag_name']
+          event_name = os.environ['GITHUB_EVENT_NAME']
+          test = event_name == 'push'
+          if test:
+              tag = 'v' + current_version
+          elif event_name == 'workflow_dispatch':
+              tag = event['inputs']['tag']
+          else:
+              tag = event['release']['tag_name']
           require(re.fullmatch(r'v[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}', tag), 'Tag inválida.')
           release = api(f'releases/tags/{tag}')
           require(release['tag_name'] == tag and not release['draft'] and not release['prerelease'], 'A release precisa ser estável e publicada.')
           if test:
               raw = current
           else:
-              require(release['id'] == event['release']['id'], 'Identificador da release mudou.')
+              if event_name == 'release':
+                  require(release['id'] == event['release']['id'], 'Identificador da release mudou.')
               url = f'{prefix}/{tag}/update.json'
               require(any(asset['name'] == 'update.json' and asset['state'] == 'uploaded'
                           and asset['browser_download_url'] == url for asset in release['assets']), 'Anexe update.json na release.')
@@ -111,7 +124,7 @@ jobs:
           PY
   publicar:
     needs: validar
-    if: github.event_name == 'release' && needs.validar.outputs.manifesto != ''
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && needs.validar.outputs.manifesto != '' || github.event_name == 'release' && needs.validar.outputs.manifesto != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
