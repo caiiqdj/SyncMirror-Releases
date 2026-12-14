@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "versao": "10.1.42",
-  "novidades": "Novo visual em grafite e roxo para a janela e as telas do SyncMirror. No Estúdio, a prévia destaca a área central que entra na gravação ao selecionar o formato.\nBotão Wi-Fi e avisos de conexão alinhados à paleta grafite e roxa, com ajustes de cor no login, no suporte e no atualizador.\nArraste a barra do SyncMirror até o topo do monitor e solte para maximizar a janela no Windows.\nCorreção da faixa preta acima da barra de título personalizada no Windows.\nOpção de mostrar ou ocultar cada senha na tela de alteração da conta.\nConta e assinatura em um rodapé compacto. Clique no perfil para ver o e-mail, alterar a senha da conta Nexo Apps ou sair. O Estúdio destaca o nome do celular e indica a conexão USB ou Wi-Fi.",
-  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.42/Instalar_SyncMirror_v10.1.42.exe",
-  "sha256": "195c6ea0708514097bcea7c8d5cc5eb69d82b620cef87df90d903f1617043ff7",
-  "size": 238460223,
-  "issued_at": 1797059136,
-  "expires_at": 1804835136,
+  "versao": "10.1.43",
+  "novidades": "A janela do SyncMirror se ajusta à área disponível do Windows ao abrir e maximizar, preservando a barra de tarefas em TVs e monitores com escala ampliada.\nAjustes nos painéis de gravação, diagnóstico, conta, suporte e envio de arquivos para manter os botões visíveis em telas menores.",
+  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.43/Instalar_SyncMirror_v10.1.43.exe",
+  "sha256": "450252146637d8e6bdc19505d2a0c0a190f3beb721081b170a9f2ec993f4f121",
+  "size": 238500633,
+  "issued_at": 1797222876,
+  "expires_at": 1804998876,
   "key_id": "bb5ddced9d442bd6c528a1cc8362cd9e99ab3e1df94fd74f1bb14195dfcf3e0f",
-  "signature": "Ww68FYySeXqk+eY0FWWzurkogysldqz1ZL9okbmBYuuUCaDuoVpgw5X8mRDFWV+60WT7MgPHmDh994LGFDuOAg=="
+  "signature": "5JapE/OxaGXrP5zfUYtmOCXDtOF9e4/U+Q3G2h4gTV5W64LJGQocBicoqxRzktmoGEHGmFwydXR9XT0wcPIcAA=="
 }
