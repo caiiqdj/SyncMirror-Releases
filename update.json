@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "versao": "10.1.43",
-  "novidades": "A janela do SyncMirror se ajusta à área disponível do Windows ao abrir e maximizar, preservando a barra de tarefas em TVs e monitores com escala ampliada.\nAjustes nos painéis de gravação, diagnóstico, conta, suporte e envio de arquivos para manter os botões visíveis em telas menores.",
-  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.43/Instalar_SyncMirror_v10.1.43.exe",
-  "sha256": "450252146637d8e6bdc19505d2a0c0a190f3beb721081b170a9f2ec993f4f121",
-  "size": 238500633,
-  "issued_at": 1797222876,
-  "expires_at": 1804998876,
+  "versao": "10.1.44",
+  "novidades": "Motor Android atualizado para scrcpy 5.1 e ADB 37.0.4.\nEspelhamento com decodificação de vídeo por hardware quando disponível.\nCorreções no início da conexão Android e na reprodução de gravações após girar a tela.",
+  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.44/Instalar_SyncMirror_v10.1.44.exe",
+  "sha256": "07e04536eb4c57aa445f0275c8bc1e670a40f9c37d8812a40e653ea98f73e89a",
+  "size": 238630618,
+  "issued_at": 1797292888,
+  "expires_at": 1805068888,
   "key_id": "bb5ddced9d442bd6c528a1cc8362cd9e99ab3e1df94fd74f1bb14195dfcf3e0f",
-  "signature": "5JapE/OxaGXrP5zfUYtmOCXDtOF9e4/U+Q3G2h4gTV5W64LJGQocBicoqxRzktmoGEHGmFwydXR9XT0wcPIcAA=="
+  "signature": "ekrkHBcoUOajwOh/YOMUzQFyMnOCCvBI3yNfXPrG6lRw7dYw+wNvl3/n6bD5cvG9gzi8tTsAYw4ZQTvOm9ZwCA=="
 }
