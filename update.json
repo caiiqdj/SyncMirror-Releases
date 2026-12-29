@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "versao": "10.1.44",
-  "novidades": "Motor Android atualizado para scrcpy 5.1 e ADB 37.0.4.\nEspelhamento com decodificação de vídeo por hardware quando disponível.\nCorreções no início da conexão Android e na reprodução de gravações após girar a tela.",
-  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.44/Instalar_SyncMirror_v10.1.44.exe",
-  "sha256": "07e04536eb4c57aa445f0275c8bc1e670a40f9c37d8812a40e653ea98f73e89a",
-  "size": 238630618,
-  "issued_at": 1797292888,
-  "expires_at": 1805068888,
+  "versao": "10.1.48",
+  "novidades": "Central de Suporte redesenhada em grafite e lilás, com filtros de chamados, última mensagem e status em verde.\nAgora é possível anexar prints PNG e JPEG ao abrir chamados e enviar respostas. As imagens aparecem na conversa e podem ser ampliadas.\nCorreção das datas no chat de suporte. O histórico separa as mensagens por dia e mostra o horário de cada envio.\nNo chat de suporte, Enter envia e Shift+Enter quebra a linha. O campo de resposta cresce conforme o texto.",
+  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.48/Instalar_SyncMirror_v10.1.48.exe",
+  "sha256": "924d64a529b8141a5000dcbdaf3924e05306f485d734fb23cec66e6d3c38ce77",
+  "size": 238663884,
+  "issued_at": 1798524183,
+  "expires_at": 1806300183,
   "key_id": "bb5ddced9d442bd6c528a1cc8362cd9e99ab3e1df94fd74f1bb14195dfcf3e0f",
-  "signature": "ekrkHBcoUOajwOh/YOMUzQFyMnOCCvBI3yNfXPrG6lRw7dYw+wNvl3/n6bD5cvG9gzi8tTsAYw4ZQTvOm9ZwCA=="
+  "signature": "7oeBomDJD1oFayaId9HBUofO/PtJ1mNu3mwRqx4vpyw2aSrVsVAEDnnVR9VZazNAwAc69oc98BGHrAx29NzTAA=="
 }
