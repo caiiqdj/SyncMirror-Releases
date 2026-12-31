@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "versao": "10.1.48",
-  "novidades": "Central de Suporte redesenhada em grafite e lilás, com filtros de chamados, última mensagem e status em verde.\nAgora é possível anexar prints PNG e JPEG ao abrir chamados e enviar respostas. As imagens aparecem na conversa e podem ser ampliadas.\nCorreção das datas no chat de suporte. O histórico separa as mensagens por dia e mostra o horário de cada envio.\nNo chat de suporte, Enter envia e Shift+Enter quebra a linha. O campo de resposta cresce conforme o texto.",
-  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.48/Instalar_SyncMirror_v10.1.48.exe",
-  "sha256": "924d64a529b8141a5000dcbdaf3924e05306f485d734fb23cec66e6d3c38ce77",
-  "size": 238663884,
-  "issued_at": 1798524183,
-  "expires_at": 1806300183,
+  "versao": "10.1.50",
+  "novidades": "Central de Suporte redesenhada em grafite e lilás, com filtros de chamados, última mensagem e status em verde.\nAgora é possível anexar prints PNG e JPEG ao abrir chamados e enviar respostas. As imagens aparecem na conversa e podem ser ampliadas.\nCorreção das datas no chat de suporte. O histórico separa as mensagens por dia e mostra o horário de cada envio.\nNo chat de suporte, Enter envia e Shift+Enter quebra a linha. O campo de resposta cresce conforme o texto.\nO SyncMirror atualiza o status do Android automaticamente ao conectar ou desconectar o cabo USB.\nA janela de conexão Wi-Fi fecha automaticamente após o Android confirmar a conexão.\nDiagnóstico de conexão mais compacto, com avisos no topo e botões sempre visíveis.\nAvisos de codec aparecem apenas se o motor informar uma falha ao espelhar ou gravar.\nO SyncMirror encerra a conexão Wi-Fi com o Android ao fechar.",
+  "url_download": "https://github.com/caiiqdj/SyncMirror-Releases/releases/download/v10.1.50/Instalar_SyncMirror_v10.1.50.exe",
+  "sha256": "7326194275e6135ec10ccbe2d56511c1ec09cbea5b26e99b8c54e6129c20dfb3",
+  "size": 238700121,
+  "issued_at": 1798680423,
+  "expires_at": 1806456423,
   "key_id": "bb5ddced9d442bd6c528a1cc8362cd9e99ab3e1df94fd74f1bb14195dfcf3e0f",
-  "signature": "7oeBomDJD1oFayaId9HBUofO/PtJ1mNu3mwRqx4vpyw2aSrVsVAEDnnVR9VZazNAwAc69oc98BGHrAx29NzTAA=="
+  "signature": "2DAxOGG0aMGMMuQGWZT1Sw2zvc3nroAvq/ewBJ8rDPpV4Bg4z1dsFIxGTSfvEz/ePeIutKqEcg4Wt+GyxZPnDg=="
 }
